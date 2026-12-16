@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baby Shower de Renata | Fabiana & Sandro</title>
+
+  <!-- Vista previa para WhatsApp y redes sociales (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Baby Shower de Renata" />
+  <meta property="og:title" content="Baby Shower de Renata" />
+  <meta property="og:description" content="Fabiana & Sandro te invitan a celebrar la llegada de Renata. Lunes 21 de diciembre · 14:00 hrs · 820 Club." />
+  <meta property="og:url" content="https://invitacion-renata.tiiny.site/" />
+  <meta property="og:image" content="https://invitacion-renata.tiiny.site/sobre.jpg" />
+  <meta property="og:image:secure_url" content="https://invitacion-renata.tiiny.site/sobre.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Compatibilidad adicional (Twitter / iMessage) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Baby Shower de Renata" />
+  <meta name="twitter:description" content="Fabiana & Sandro te invitan a celebrar la llegada de Renata. Lunes 21 de diciembre · 14:00 hrs · 820 Club." />
+  <meta name="twitter:image" content="https://invitacion-renata.tiiny.site/sobre.jpg" />
+
+  <!-- Tipografías editoriales -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #F8F4EE;
+      --card-ivory: #FCF9F4;
+      --sand-soft: #EFE7DB;
+      --sand-border: #DFD3C3;
+      --champagne: #C5A880;
+      --champagne-dark: #A68A64;
+      --text-main: #3E3731;
+      --text-muted: #7C7166;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ==================== PANTALLA DEL SOBRE 3D ==================== */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at center, #FDFBF7 0%, #EFE7DB 100%);
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #envelope-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-subtitle {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(350px, 90vw);
+      height: 235px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #F4EDE2;
+      border-radius: 6px;
+      box-shadow: 0 22px 45px rgba(62, 55, 49, 0.12), 0 4px 12px rgba(62, 55, 49, 0.06);
+      border: 1px solid var(--sand-border);
+      overflow: hidden;
+    }
+
+    /* Bolsillo opaco del sobre (pliegues laterales e inferior) */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: #F2EAE0;
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .envelope-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #EDE4D6 0%, #F7F2EA 100%);
+      clip-path: polygon(0 100%, 50% 49%, 100% 100%);
+    }
+
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top right, transparent 49.4%, rgba(185, 166, 140, 0.42) 49.8%, transparent 50.2%),
+        linear-gradient(to top left, transparent 49.4%, rgba(185, 166, 140, 0.42) 49.8%, transparent 50.2%);
+    }
+
+    /* Tarjeta interior que asoma al abrir */
+    .envelope-card {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      height: 185px;
+      background: var(--card-ivory);
+      border: 1px solid #EAE0D2;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(62, 55, 49, 0.08);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-card span {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .envelope-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    /* Solapa superior */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(180deg, #EFE6D8 0%, #E7DCCB 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      box-shadow: 0 6px 14px rgba(62, 55, 49, 0.08);
+    }
+
+    /* Sello de lacre dorado champán */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #E3CCA8 0%, #C5A880 55%, #A3845C 100%);
+      box-shadow:
+        0 6px 16px rgba(82, 65, 42, 0.28),
+        inset 0 2px 4px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 6px rgba(82, 65, 42, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: transform 0.35s ease, opacity 0.4s ease;
+    }
+
+    .wax-seal::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 250, 240, 0.45);
+    }
+
+    .wax-seal span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 500;
+      color: #FDF9F2;
+      letter-spacing: 0.02em;
+      text-shadow: 0 1px 2px rgba(62, 55, 49, 0.25);
+    }
+
+    .envelope-wrapper:hover .wax-seal {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    /* Estado abierto */
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.75);
+    }
+
+    .envelope-wrapper.open .envelope {
+      overflow: visible;
+    }
+
+    .envelope-wrapper.open .envelope-card {
+      transform: translateY(-76px);
+      z-index: 2;
+    }
+
+    .open-hint {
+      margin-top: 28px;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--champagne-dark);
+      animation: pulseSoft 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    /* ==================== CONTENIDO PRINCIPAL ==================== */
+    #invitation-content {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    #invitation-content.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card {
+      background: var(--card-ivory);
+      border: 1px solid var(--sand-border);
+      border-radius: 12px;
+      padding: 48px 32px;
+      box-shadow: 0 18px 45px rgba(62, 55, 49, 0.05);
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(197, 168, 128, 0.28);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    section {
+      text-align: center;
+      padding: 28px 0;
+    }
+
+    .divider {
+      width: 72px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+      margin: 8px auto;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--champagne-dark);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.4rem, 11vw, 5rem);
+      font-weight: 400;
+      line-height: 1.02;
+      color: var(--text-main);
+      margin: 6px 0 14px;
+    }
+
+    .parents {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .intro-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 440px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* Fecha y Cuenta Regresiva */
+    .date-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin: 22px 0 26px;
+      flex-wrap: wrap;
+    }
+
+    .date-col {
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-top: 1px solid var(--sand-border);
+      border-bottom: 1px solid var(--sand-border);
+      padding: 8px 14px;
+      min-width: 112px;
+    }
+
+    .date-day {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.4rem;
+      line-height: 1;
+      color: var(--champagne-dark);
+      font-weight: 500;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 380px;
+      margin: 0 auto 24px;
+    }
+
+    .time-unit {
+      background: var(--bg-cream);
+      border: 1px solid var(--sand-border);
+      border-radius: 8px;
+      padding: 12px 6px;
+    }
+
+    .time-unit strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--text-main);
+    }
+
+    .time-unit span {
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: 1px solid var(--champagne);
+    }
+
+    .btn-primary {
+      background: var(--champagne);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--champagne-dark);
+      border-color: var(--champagne-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--champagne-dark);
+    }
+
+    .btn-outline:hover {
+      background: var(--sand-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Recepción y Vestimenta */
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .venue-name {
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .detail-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+    .palette {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(62, 55, 49, 0.15);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Formulario RSVP */
+    .rsvp-form {
+      max-width: 420px;
+      margin: 22px auto 0;
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--sand-border);
+      border-radius: 8px;
+      background: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--champagne);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 16px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--champagne-dark);
+      cursor: pointer;
+    }
+
+    #partner-group {
+      display: none;
+    }
+
+    #partner-group.show {
+      display: block;
+    }
+
+    .form-error {
+      font-size: 0.78rem;
+      color: #A84A4A;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .submit-wrap {
+      text-align: center;
+      margin-top: 22px;
+    }
+
+    .submit-wrap .btn {
+      width: 100%;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 36px 20px;
+      }
+      .date-col {
+        min-width: 92px;
+        font-size: 0.72rem;
+      }
+      .date-day {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== SOBRE INTERACTIVO ==================== -->
+  <div id="envelope-screen" role="button" tabindex="0" aria-label="Abrir invitación de Baby Shower de Renata">
+    <p class="envelope-subtitle">Tienes una invitación especial</p>
+
+    <div class="envelope-wrapper" id="envelope-wrapper">
+      <div class="envelope">
+        <div class="envelope-card">
+          <span>Baby Shower</span>
+          <h2>Renata</h2>
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">
+          <span>R</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="open-hint">Toca el sello para abrir</p>
+  </div>
+
+  <!-- ==================== INVITACIÓN PRINCIPAL ==================== -->
+  <main id="invitation-content">
+    <div class="card">
+
+      <!-- Portada -->
+      <section>
+        <p class="eyebrow">Baby Shower</p>
+        <h1 class="hero-title">Renata</h1>
+        <p class="parents">Fabiana &amp; Sandro</p>
+        <p class="intro-text">
+          Con mucha ilusión te invitamos a compartir una tarde especial celebrando la pronta llegada de nuestra bebé.
+        </p>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- Fecha y Cuenta Regresiva -->
+      <section>
+        <p class="eyebrow">Cuándo</p>
+        <div class="date-box">
+          <div class="date-col">Lunes</div>
+          <div class="date-day">21</div>
+          <div class="date-col">Diciembre</div>
+        </div>
+        <p class="detail-text">2026 &middot; 14:00 hrs (2:00 PM)</p>
+
+        <div class="countdown" aria-label="Cuenta regresiva">
+          <div class="time-unit">
+            <strong id="cd-days">00</strong>
+            <span>Días</span>
+          </div>
+          <div class="time-unit">
+            <strong id="cd-hours">00</strong>
+            <span>Horas</span>
+          </div>
+          <div class="time-unit">
+            <strong id="cd-mins">00</strong>
+            <span>Min</span>
+          </div>
+          <div class="time-unit">
+            <strong id="cd-secs">00</strong>
+            <span>Seg</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-outline" id="btn-calendar">
+          Agendar en calendario
+        </button>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- Ubicación -->
+      <section>
+        <p class="eyebrow">Dónde</p>
+        <h2 class="section-title">Recepción</h2>
+        <p class="venue-name">820 Club</p>
+        <p class="detail-text">Te esperamos a partir de las 14:00 hrs.</p>
+        <a
+          href="https://maps.app.goo.gl/YCoJ1cf5jNo2YMJS9"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          Cómo llegar (Google Maps)
+        </a>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- Código de Vestimenta -->
+      <section>
+        <p class="eyebrow">Código de Vestimenta</p>
+        <h2 class="section-title">Smart Casual</h2>
+        <p class="detail-text">
+          Sugerencia de tonos neutros, crema pastel, arena o tierra suaves.
+        </p>
+        <div class="palette" aria-label="Paleta de colores sugerida">
+          <span class="swatch" style="background-color: #FAF7F2;" title="Blanco hueso"></span>
+          <span class="swatch" style="background-color: #EFE5D5;" title="Crema pastel"></span>
+          <span class="swatch" style="background-color: #DCCBB4;" title="Arena cálida"></span>
+          <span class="swatch" style="background-color: #B7A48E;" title="Topo suave"></span>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- Obsequios -->
+      <section>
+        <p class="eyebrow">Obsequios</p>
+        <h2 class="section-title">Un detalle especial</h2>
+        <p class="detail-text" style="max-width: 440px; margin-left: auto; margin-right: auto; margin-bottom: 0;">
+          Tu presencia es el mejor regalo. Si deseas hacernos llegar un presente, te agradeceremos con cariño que no sea un juguete; cualquier otro detalle será recibido con mucha ilusión.
+        </p>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- Confirmación de Asistencia (RSVP) -->
+      <section>
+        <p class="eyebrow">Asistencia</p>
+        <h2 class="section-title">Confirmar por WhatsApp</h2>
+        <p class="detail-text">
+          Por favor, confírmanos tu asistencia para organizar todo con cariño.
+        </p>
+
+        <form class="rsvp-form" id="rsvp-form" novalidate>
+          <div class="form-group">
+            <label for="guest-name">Nombre completo</label>
+            <input
+              type="text"
+              id="guest-name"
+              class="form-control"
+              placeholder="Ej. María Gómez"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="guest-status">¿Nos acompañarás?</label>
+            <select id="guest-status" class="form-control">
+              <option value="Sí, asistiré con mucho gusto">Sí, asistiré</option>
+              <option value="Lamentablemente no podré asistir">No podré asistir</option>
+            </select>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="with-partner" />
+            <span>Asistiré con pareja</span>
+          </label>
+
+          <div class="form-group" id="partner-group">
+            <label for="partner-name">Nombre de tu pareja (opcional)</label>
+            <input
+              type="text"
+              id="partner-name"
+              class="form-control"
+              placeholder="Ej. Carlos Pérez"
+            />
+          </div>
+
+          <p class="form-error" id="form-error">Por favor, ingresa tu nombre para confirmar.</p>
+
+          <div class="submit-wrap">
+            <button type="submit" class="btn btn-primary">
+              Enviar confirmación por WhatsApp
+            </button>
+          </div>
+        </form>
+      </section>
+
+    </div>
+
+    <footer>
+      Renata &middot; 21.12.2026
+    </footer>
+  </main>
+
+  <script>
+    // 1. Apertura del sobre
+    const envelopeScreen = document.getElementById('envelope-screen');
+    const envelopeWrapper = document.getElementById('envelope-wrapper');
+    const invitationContent = document.getElementById('invitation-content');
+
+    function openEnvelope() {
+      if (envelopeWrapper.classList.contains('open')) return;
+      envelopeWrapper.classList.add('open');
+
+      setTimeout(() => {
+        envelopeScreen.classList.add('hidden');
+        invitationContent.classList.add('visible');
+      }, 1250);
+    }
+
+    envelopeScreen.addEventListener('click', openEnvelope);
+    envelopeScreen.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    // 2. Cuenta regresiva: Lunes 21 de diciembre de 2026 a las 14:00 (UTC-4 Bolivia)
+    const eventDate = new Date('2026-12-21T14:00:00-04:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, eventDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 3. Descarga de archivo de calendario (.ics)
+    document.getElementById('btn-calendar').addEventListener('click', () => {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Baby Shower Renata//ES',
+        'BEGIN:VEVENT',
+        'DTSTART:20261221T180000Z',
+        'DTEND:20261221T220000Z',
+        'SUMMARY:Baby Shower de Renata',
+        'DESCRIPTION:Baby Shower de Renata - Fabiana & Sandro. Código de vestimenta: Smart Casual.',
+        'LOCATION:820 Club - https://maps.app.goo.gl/YCoJ1cf5jNo2YMJS9',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Baby-Shower-Renata.ics';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    });
+
+    // 4. Formulario RSVP -> WhatsApp (+591 62112321)
+    const withPartnerCheckbox = document.getElementById('with-partner');
+    const partnerGroup = document.getElementById('partner-group');
+    const guestStatus = document.getElementById('guest-status');
+    const rsvpForm = document.getElementById('rsvp-form');
+    const formError = document.getElementById('form-error');
+
+    withPartnerCheckbox.addEventListener('change', () => {
+      partnerGroup.classList.toggle('show', withPartnerCheckbox.checked);
+    });
+
+    guestStatus.addEventListener('change', () => {
+      if (guestStatus.value.startsWith('Lamentablemente')) {
+        withPartnerCheckbox.checked = false;
+        partnerGroup.classList.remove('show');
+      }
+    });
+
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const status = guestStatus.value;
+      const withPartner = withPartnerCheckbox.checked;
+      const partnerName = document.getElementById('partner-name').value.trim();
+
+      if (!name) {
+        formError.style.display = 'block';
+        return;
+      }
+      formError.style.display = 'none';
+
+      let message = `Hola Fabiana y Sandro! Soy ${name}. Confirmo para el Baby Shower de Renata: ${status}.`;
+      if (withPartner && !status.startsWith('Lamentablemente')) {
+        message += partnerName
+          ? ` Asistiré con mi pareja (${partnerName}).`
+          : ` Asistiré con mi pareja.`;
+      }
+
+      const phone = '59162112321';
+      const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
